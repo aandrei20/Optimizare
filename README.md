@@ -2,7 +2,27 @@
 
 Un prompt pentru un agent AI în terminal care optimizează un laptop cu Windows 11 pentru dezvoltare fullstack și vibecoding: diagnostic, plan, backup, execuție, verificare și raport.
 
-Promptul complet este în [PROMPT.md](PROMPT.md) (în engleză, cu răspunsuri în română).
+## Ce e în repo
+
+| Fișier | La ce folosește |
+|---|---|
+| [PROMPT.md](PROMPT.md) | Promptul complet (în engleză, cu răspunsuri în română) |
+| [RAPORT.md](RAPORT.md) | Ce s-a schimbat la prima rulare: măsurători, eșecuri, pași rămași |
+| [MODIFICARI.md](MODIFICARI.md) | Toate modificările, înainte și după, și cum se anulează |
+| [scripts/verificare.ps1](scripts/verificare.ps1) | Verificare rapidă a laptopului, doar citire |
+| [scripts/diagnostic-actualizari.ps1](scripts/diagnostic-actualizari.ps1) | Arată ce fișiere lipsesc când Windows Update dă `0x800F0831`, doar citire |
+| [scripts/masurare-repaus.ps1](scripts/masurare-repaus.ps1) | Măsoară RAM, procesor și disc în repaus |
+| [scripts/masurare-build.ps1](scripts/masurare-build.ps1) | Cronometrează un build pe o copie a proiectului |
+
+## Verificare rapidă
+
+Din **Terminal (Admin)**, în folderul repo-ului:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\verificare.ps1
+```
+
+Arată cu `OK`, `ATENTIE` sau `PROBLEMA`: actualizările Windows, modul de energie, aplicațiile care pornesc singure, protecția, spațiul liber și opririle neașteptate. Nu schimbă nimic.
 
 ## Cerințe
 
@@ -15,7 +35,7 @@ Promptul complet este în [PROMPT.md](PROMPT.md) (în engleză, cu răspunsuri �
 
 1. Salvează documentele și proiectele pe un disc extern sau în cloud.
 2. Notează cheia de recuperare BitLocker (dacă discul e criptat) și licențele.
-3. Fă commit și push la proiectele în lucru.
+3. Fă commit și push la proiectele în lucru. Verifică și proiectele din Coșul de gunoi.
 4. Păstrează local, în loc sigur, fișierele `.env` și cheile SSH. Nu le urca în Git.
 5. Exportă marcajele din browser.
 6. Închide programele și salvează ce ai deschis, pentru că vor fi restarturi.
@@ -92,6 +112,22 @@ Specificații, probleme găsite, modificări, măsurători înainte și după, e
 2. Dacă nu merge, deschide **Create a restore point** din Start, apoi **System Restore** și alege punctul creat înainte.
 3. Dacă Windows nu pornește, intră în Windows Recovery Environment și folosește System Restore. Poate cere cheia BitLocker.
 4. Un punct de restaurare nu înlocuiește backup-ul datelor.
+
+## Lecții din prima rulare
+
+- **Planul de energie poate părea corect, iar procesorul să fie totuși limitat.** Economizorul Windows, modul de energie și modul producătorului (Fn+Q) se suprapun. Contează frecvența măsurată sub sarcină.
+- **„Windows e la zi” trebuie dovedit.** Contează data ultimei actualizări lunare instalate, nu data ultimei verificări.
+- **O actualizare blocată nu cere neapărat reinstalarea Windows.** Dacă lipsesc fișiere dintr-un pachet vechi, ele se pot lua din pachetul oficial din Microsoft Update Catalog și date lui DISM ca sursă. Dacă urmează `0x800F081F`, lipsesc componente originale de limbă sau opționale, care se găsesc în kitul oficial Microsoft „Languages and Optional Features”. Pașii sunt în [PROMPT.md](PROMPT.md).
+- **După o actualizare mare, verifică din nou diagnosticul.** 26H2 ține altfel fișierele de evidență, iar o verificare veche poate da alarmă falsă. Decide scanarea completă DISM.
+- **După o actualizare de BIOS sau de firmware, modul de performanță poate reveni la cel implicit.** Verifică-l după fiecare.
+- **O setare gri nu se rezolvă cu insistență.** Pe un laptop administrat de o școală sau firmă, unele setări sunt blocate. Verifică asta înainte să ceri cuiva să le schimbe.
+- **„E deja pe GitHub” trebuie verificat.** Înainte de golirea Coșului, compară commit-urile cu serverul. Fișierele ignorate de Git, ca `.env` și bazele de date locale, nu sunt acolo niciodată.
+- **Un program poate fi instalat într-un folder pe care vrei să îl ștergi.** Caută întâi ce programe, scurtături și căi trimit acolo.
+- **Wi-Fi-ul de 5 GHz depinde de router.** Dacă laptopul vede rețele de 5 GHz ale vecinilor, dar nu pe a ta, problema nu e la laptop.
+- **Laptopul nu se oprește ținând apăsat butonul.** Asta taie curentul și poate strica fișiere. O apăsare scurtă poate fi setată să închidă corect.
+- **Un folder numit „backup” poate avea fișiere care nu mai există nicăieri.** Compară conținutul în ambele sensuri înainte să ștergi.
+- **O extensie ștearsă din foldere revine prin sincronizare.** Se scoate din browser.
+- **Setările se pot schimba între timp.** Verifică-le din nou chiar înainte de raport.
 
 ## La ce să te aștepți
 
